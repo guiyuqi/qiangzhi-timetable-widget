@@ -1,0 +1,35 @@
+# ===== 凭证（绝不能提交）=====
+.env
+*.env
+!*.env.example
+
+# ===== 个人课表数据（绝不能提交）=====
+# 真实抓取结果：含课程、教师姓名、考试时间地点
+schedule.json
+# 构建时由 build.sh 从上级目录拷入，仓库里只放 sample
+app/assets/schedule.json
+
+# 抓取缓存：原始页面含个人信息
+dump/
+
+# ===== 构建产物 =====
+build/
+*.apk
+*.aab
+!build/app-signed.apk.example
+
+# 签名密钥（万一有人放在仓库里）
+*.keystore
+*.jks
+
+# ===== 反编译/临时 =====
+__pycache__/
+*.pyc
+*.pyo
+.idea/
+*.iml
+.DS_Store
+
+# ===== 调研报告（内含 GPL-3.0 项目的代码片段，不适合随 MIT 仓库分发）=====
+调研-*.md
+shots/

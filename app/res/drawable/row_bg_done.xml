@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  已下课的课程条：不叠任何底色，直接露出卡片本身的深度。
+  这样只有两档深度 —— 「卡片/边框」和「正常条目」，而不是再插一档。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#00000000" />
+    <corners android:radius="9dp" />
+</shape>

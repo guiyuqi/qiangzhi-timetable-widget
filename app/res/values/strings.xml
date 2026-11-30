@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">课表</string>
+    <string name="widget_name">今日课表</string>
+    <string name="widget_desc">在桌面显示今天的课程，点击查看本周课表与考试安排</string>
+    <string name="no_class">今天没有课</string>
+    <string name="back_to_now">回到本周</string>
+    <string name="exams_title">考试安排</string>
+    <string name="no_exam">暂无考试安排</string>
+    <string name="morning">上午</string>
+    <string name="afternoon">下午</string>
+    <string name="evening">晚上</string>
+    <string name="all_done">今天的课上完了</string>
+</resources>

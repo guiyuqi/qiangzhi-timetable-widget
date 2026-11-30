@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#3D5AFE</color>
+    <color name="primary_dark">#2A3EB1</color>
+    <color name="accent">#FF6D00</color>
+    <color name="bg">#F5F6FA</color>
+    <color name="card">#FFFFFF</color>
+    <color name="text">#1A1A1A</color>
+    <color name="text_sub">#6B7280</color>
+    <color name="today_hl">#E8EAFF</color>
+
+    <!-- 小组件（深色半透明） -->
+    <color name="w_text">#FFFFFF</color>
+    <color name="w_text_sub">#B9C2D0</color>
+    <color name="w_accent">#8FB2FF</color>
+    <color name="w_group_label">#9AA6B8</color>
+    <color name="w_card">#8A1A1C26</color>
+    <color name="w_card_stroke">#33FFFFFF</color>
+    <color name="w_group">#59000000</color>
+    <color name="w_row">#1FFFFFFF</color>
+    <!-- 已下课：条目更深、文字变灰 -->
+    <color name="w_text_done">#7C8492</color>
+    <color name="w_accent_done">#5C6675</color>
+</resources>
