@@ -102,6 +102,32 @@ def split_segments(div_html: str) -> list[str]:
     return [p for p in parts if p.strip()]
 
 
+def merge_adjacent(courses: list[dict]) -> list[dict]:
+    """把「同一门课、相邻大节」合并成一条连堂。
+
+    强智把 4 节连上的实验课拆成两个相邻单元格（如 5-6 和 7-8 都是物理实验），
+    直接照搬会显示成重复两条，看起来像卡住了。这里按
+    同一天 + 课名/教师/教室/周次全同 + 节次首尾相接 来合并。
+    """
+    courses.sort(key=lambda c: (c["day"], c["section_from"]))
+    out: list[dict] = []
+    for c in courses:
+        if out:
+            prev = out[-1]
+            same = (prev["day"] == c["day"]
+                    and prev["name"] == c["name"]
+                    and prev["teacher"] == c["teacher"]
+                    and prev["room"] == c["room"]
+                    and prev["weeks_text"] == c["weeks_text"]
+                    and c["section_from"] == prev["section_to"] + 1)
+            if same:
+                prev["section_to"] = c["section_to"]
+                prev["big_section"] = prev["big_section"] + "~" + c["big_section"]
+                continue
+        out.append(c)
+    return out
+
+
 # ---------------- 课表 ----------------
 def parse_timetable(html: str) -> tuple[list[dict], list[dict], int]:
     m = re.search(r'<table[^>]*id=["\']kbtable["\'][^>]*>', html, re.I)
@@ -224,6 +250,8 @@ def main() -> int:
 
     courses, floating, n_big = parse_timetable(
         (DUMP / "xskb_list.html").read_text(encoding="utf-8", errors="replace"))
+    before = len(courses)
+    courses = merge_adjacent(courses)
     exams = parse_exams(
         (DUMP / "exam_list.html").read_text(encoding="utf-8", errors="replace"))
     week, d = parse_current_week(
@@ -260,7 +288,7 @@ def main() -> int:
 
     print(f"[✓] 写出 {OUT.name}")
     print(f"    学期={term} 抓取时第{week}周 ({d}) 第1周周一={week1_monday}")
-    print(f"    课程条目={len(courses)}  考试={len(exams)}  无课表课程={len(floating)}")
+    print(f"    课程条目={len(courses)}（合并相邻连堂前 {before}）  考试={len(exams)}  无课表课程={len(floating)}")
     by_day: dict[int, int] = {}
     for c in courses:
         by_day[c["day"]] = by_day.get(c["day"], 0) + 1
