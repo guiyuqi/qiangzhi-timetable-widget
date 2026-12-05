@@ -56,10 +56,14 @@ public class TodayWidget extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
-        for (int id : ids) {
-            update(ctx, mgr, id);
+        try {
+            for (int id : ids) {
+                update(ctx, mgr, id);
+            }
+        } finally {
+            // 即使渲染出错也要续下一颗，否则链条一断就永久静止
+            WidgetScheduler.schedule(ctx);
         }
-        WidgetScheduler.schedule(ctx);
     }
 
     @Override
@@ -85,8 +89,12 @@ public class TodayWidget extends AppWidgetProvider {
     public void onReceive(Context ctx, Intent intent) {
         super.onReceive(ctx, intent);
         if (ACTION_REFRESH.equals(intent.getAction())) {
-            refreshAll(ctx);
-            WidgetScheduler.schedule(ctx);
+            try {
+                refreshAll(ctx);
+            } finally {
+                // 关键：闹钟是一次性的，这里不续就再也不会刷新
+                WidgetScheduler.schedule(ctx);
+            }
         }
     }
 

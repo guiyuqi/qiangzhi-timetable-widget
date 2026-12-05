@@ -2,6 +2,10 @@
 <!--
   尺寸按 Android 官方公式：dp = 70 × 格数 − 30
     4 格 → 250dp
+
+  updatePeriodMillis 取系统最小值 30 分钟作为【兜底】：精确刷新仍由 AlarmManager
+  在上下课边界触发，但万一刷新链断了（force-stop / 重启 / 应用更新），
+  系统至少每 30 分钟会调一次 onUpdate，不至于永久卡住。
   用户 home 预留 4×4 应用空间，这里正好要 4×4。
 -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
@@ -9,7 +13,7 @@
     android:minHeight="250dp"
     android:targetCellWidth="4"
     android:targetCellHeight="4"
-    android:updatePeriodMillis="0"
+    android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_today"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"

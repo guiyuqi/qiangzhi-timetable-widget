@@ -154,7 +154,16 @@ App 启动时**优先读** `files/schedule.json`，读不到才用打包进 `ass
 
 - **不要用 Glance**：sleepy 因 OPPO 等定制 launcher 冻结 Glance 的异步 SessionWorker，
   把 5 类小组件整体迁回了同步 RemoteViews。我们用纯 RemoteViews。
-- `updatePeriodMillis` 最小 30 分钟且不保证准时 → 设 0，改用 `AlarmManager` 精确边界刷新。
+- **刷新必须三重保障**（我曾经只做第一层，结果小组件永久卡在某一帧）：
+  1. `AlarmManager` 精确闹钟 —— 在上下课边界触发，保证准时
+  2. `updatePeriodMillis = 1800000` —— 系统级兜底，即使链条断了至少每 30 分钟刷一次
+  3. `BootReceiver` 监听 `BOOT_COMPLETED` / `MY_PACKAGE_REPLACED` —— 重启或应用更新后重新拉起
+
+  `AlarmManager` 的闹钟是**一次性**的，每次触发后必须在 `finally` 里续下一颗；
+  一旦某次没续上（渲染抛异常、进程被杀、force-stop、重启），链条就永久断掉，
+  小组件会静止在最后一帧——表现为「课都上完了却不灰、换天也不更新」。
+- 深度定制 ROM（荣耀/华为/小米等）的省电策略会压制闹钟。需要到系统设置里
+  允许本应用「**后台活动 / 自启动**」，否则上面三重保障都可能被掐断。
 - **`RemoteViews` 里不能调 `setBackgroundResource`**：它不在允许清单里，抛异常会让**整个**
   `RemoteViews` 应用失败，桌面上只剩静态 XML（卡片和分组标签还在，标题和课程全没了）——很难一眼看出是这个问题。
   需要不同背景就**准备两套行布局**（`widget_row.xml` / `widget_row_done.xml`），按状态选 `R.layout.*`。
